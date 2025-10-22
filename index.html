@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 CyberLearn Platform - تشغيل سريع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1e293b 50%, #0f172a 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00ff41, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #00ff41;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(45deg, #00ff41, #00d4ff);
+            color: #0a0e27;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.3);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 255, 65, 0.5);
+        }
+
+        .warning {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .feature {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .steps {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 3px solid #00ff41;
+            padding-left: 15px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🛡️</div>
+        <h1 class="title">CyberLearn Platform</h1>
+        <p class="subtitle">منصة تعليمية متكاملة للأمن السيبراني</p>
+
+        <div class="warning">
+            <strong>⚠️ تنبيه:</strong> الموقع يحتاج لتثبيت Node.js للعمل بشكل كامل
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <strong>7 لغات</strong><br>
+                العربية، الإنجليزية، الفرنسية، الإسبانية، الألمانية، الصينية، الروسية
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛠️</div>
+                <strong>30 أداة</strong><br>
+                أدوات الأمن السيبراني الاحترافية
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🧪</div>
+                <strong>مختبر تفاعلي</strong><br>
+                طرفية آمنة للتجربة العملية
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <strong>30 دورة</strong><br>
+                من المبتدئ إلى المحترف
+            </div>
+        </div>
+
+        <a href="frontend/index.html" class="button">
+            🚀 ابدأ الآن
+        </a>
+
+        <div class="steps">
+            <h3>📋 خطوات التشغيل:</h3>
+            <div class="step">
+                <strong>1.</strong> تأكد من تثبيت Node.js من <a href="https://nodejs.org" style="color: #00ff41;">nodejs.org</a>
+            </div>
+            <div class="step">
+                <strong>2.</strong> افتح Command Prompt في مجلد المشروع
+            </div>
+            <div class="step">
+                <strong>3.</strong> نفذ: <code style="background: rgba(0,0,0,0.3); padding: 2px 5px; border-radius: 3px;">cd frontend && npm install && npm run dev</code>
+            </div>
+            <div class="step">
+                <strong>4.</strong> افتح: <code style="background: rgba(0,0,0,0.3); padding: 2px 5px; border-radius: 3px;">http://localhost:3000</code>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2025 CyberLearn Platform - جميع الحقوق محفوظة<br>
+            <a href="https://www.facebook.com/mhmd.almsa.yd.79977" style="color: #00ff41;">📘 Facebook</a> |
+            <a href="https://www.instagram.com/1_.1.1_.1/" style="color: #00ff41;">📷 Instagram</a>
+        </div>
+    </div>
+</body>
+</html>

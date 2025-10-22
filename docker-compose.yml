@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: cyberlearn_db
+    environment:
+      POSTGRES_USER: cyberlearn
+      POSTGRES_PASSWORD: secure_password_change_in_production
+      POSTGRES_DB: cyberlearn_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - cyberlearn_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: cyberlearn_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - cyberlearn_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cyberlearn_backend
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      DATABASE_URL: postgresql://cyberlearn:secure_password_change_in_production@postgres:5432/cyberlearn_db
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your_jwt_secret_change_in_production
+      STRIPE_SECRET_KEY: your_stripe_key
+      PAYPAL_CLIENT_ID: your_paypal_client_id
+      PAYPAL_SECRET: your_paypal_secret
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - cyberlearn_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cyberlearn_frontend
+    environment:
+      VITE_API_URL: http://localhost:5000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - cyberlearn_network
+
+  sandbox:
+    build:
+      context: ./sandbox
+      dockerfile: Dockerfile
+    container_name: cyberlearn_sandbox
+    environment:
+      SANDBOX_MODE: restricted
+    ports:
+      - "8080:8080"
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - cyberlearn_network
+    # منع الوصول للإنترنت الخارجي
+    sysctls:
+      - net.ipv4.ip_forward=0
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  cyberlearn_network:
+    driver: bridge
+    internal: false
